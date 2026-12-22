@@ -7,6 +7,9 @@ build/
 dist/
 node_modules/
 
+# 前置材料（需求说明书、随访量表、课程讲义、空白模板）不入库
+/1/
+
 # Office 临时/锁文件
 ~$*
 *.tmp
