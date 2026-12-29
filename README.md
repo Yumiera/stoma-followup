@@ -35,13 +35,26 @@
     ├── 架构和系统设计-249970438-曾唯轩.docx   # 10 节：技术栈/功能树/权限矩阵/44 页/92 接口/41 表/ER/原型
     ├── 架构和系统设计-249970438-曾唯轩.pdf    # 81 页
     ├── 图形/                                  # 系统架构图、完整 ER 图＋7 张分域 ER 图、11 张界面原型
-└── 系统设计说明书/
-    ├── 系统设计说明书-249970438-曾唯轩.docx   # 7 章：引言/系统架构/功能层次/子功能/数据库环境/概念与逻辑设计/界面设计
-    ├── 系统设计说明书-249970438-曾唯轩.pdf    # 81 页
-    └── 图形/                                  # 系统架构图、系统功能层次结构图（三端·26 模块·67 子功能）
+├── 系统设计说明书/
+│   ├── 系统设计说明书-249970438-曾唯轩.docx   # 7 章：引言/系统架构/功能层次/子功能/数据库环境/概念与逻辑设计/界面设计
+│   ├── 系统设计说明书-249970438-曾唯轩.pdf    # 81 页
+│   └── 图形/                                  # 系统架构图、系统功能层次结构图（三端·26 模块·67 子功能）
+├── openspec/                                  # OpenSpec 规格库：specs/ 15 个能力、48 条需求、136 个场景；changes/ 增量变更
+├── .trae/skills/                              # Trae CN 的 OpenSpec 工作流技能（openspec-propose/apply/archive 等）
+└── .agents/skills/                            # 通用 OpenSpec 工作流技能
 ```
 
 仓库只收项目产物。需求来源材料（用户需求说明书 V0.1、5 份随访量表、课程讲义与空白模板）不入库，仅本地留存，见 `.gitignore`。
+
+## OpenSpec 规格（spec-driven）
+
+已在本仓库初始化 OpenSpec（schema: `spec-driven`，语言 zh-CN），主规格位于 `openspec/specs/`，变更提案位于 `openspec/changes/`。
+
+- 规模：15 个能力（capability）、48 条 Requirement、136 个 Scenario；`openspec validate --specs` 全部通过
+- 能力划分：organization、rbac-admin、patient-binding、pre-assessment-surgery、scales、followup-plan、followup-execution、notifications、education、ai-qa、human-ticket、activities、survey、rehab-report、compliance-constraints
+- 与需求文档的差异（以最新设计为准）：FR-ORG-01 医院信息维护因单院部署（重医附一院）废止；FR-PLAN-01 由“按固定五时点生成”演进为“系统按病种规则自动生成（时点/频率，含周期展开与幂等）”；`notifications`（站内消息 t_message、IF-48/IF-92）与 `compliance-constraints`（脱敏/留痕/集成边界）为设计阶段补充
+- 常用命令：`openspec list --specs`、`openspec validate --specs`、`openspec show <capability> --type spec`、`openspec view`
+- 后续增量变更：在 Trae CN 中使用 `/openspec-propose "<变更想法>"` 创建 change（proposal.md / design.md / tasks.md / specs delta），实现并 `openspec validate` 后 `/openspec-archive` 合并回主规格
 
 ## 需求编号体系
 
@@ -64,6 +77,7 @@
 - [ ] 课次 5 数据库设计
 - [x] 架构和系统设计（2026-12-28）：技术栈选型与系统架构图、9 环节业务主链路、三端功能结构树、权限矩阵、44 页页面清单、92 条接口清单、41 张表清单与逐表结构、完整 ER 图（Chen，35 实体/43 联系）＋7 张分域 ER 图、11 张界面原型
 - [x] 系统设计说明书（2026-12-28）：系统架构设计（前后端分离＋分层单体，7 层）、功能层次结构图（三端 26 模块 67 子功能）与逐项子功能描述、MySQL 8.0 数据库环境、Chen 模型概念 ER（35 实体 43 联系＋7 张分域图）与 41 张表逻辑结构、11 张界面原型
+- [x] OpenSpec 规格初始化（2026-12-28）：15 个能力 / 48 条需求 / 136 个场景，覆盖 45 条 FR 与站内消息、合规边界；`openspec validate --specs` 通过；生成 Trae CN 工作流技能
 - [ ] 后续：编码、测试、答辩
 
 ## 数据合规
